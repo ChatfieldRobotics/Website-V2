@@ -1,4 +1,5 @@
 :root {
+  --header-h: 120px;
   --bg: #080808;
   --card: #141414;
   --card-hover: #1c1c1c;
@@ -6,6 +7,23 @@
   --red-dark: #6e0b12;
   --silver: #bfc3c7;
   --text: #f5f5f5;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.site-main {
+  padding-top: var(--header-h);
+}
+
+/* Full-bleed pages slide their hero up under the transparent-ish header */
+.full-bleed {
+  margin-top: calc(-1 * var(--header-h));
 }
 
 .home,
@@ -275,7 +293,6 @@ html:has(.home) #root::-webkit-scrollbar {
 .home-sponsors-card {
   padding: 1.5rem;
   overflow: hidden;
-  background: var(--silver);
   border-radius: 1.5rem;
 }
 
@@ -287,7 +304,7 @@ html:has(.home) #root::-webkit-scrollbar {
   line-height: 2rem;
   font-weight: 400;
   text-align: center;
-  text-decoration: underline;
+  color: #ffffff
 }
 
 .home-sponsors-scale {
@@ -412,6 +429,15 @@ html:has(.home) #root::-webkit-scrollbar {
 .nav-pill:hover {
   background: rgba(181, 18, 27, 0.1);
   border-color: var(--red);
+}
+
+.nav-pill.active {
+  background: rgba(181, 18, 27, 0.18);
+  border-color: var(--red);
+}
+
+.nav-menu-link.active {
+  color: var(--red);
 }
 
 .nav-pill--filled {

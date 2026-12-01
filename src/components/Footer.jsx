@@ -58,28 +58,15 @@ function Footer() {
                 </li>
               </ul>
             </div>
-
-            {/* Mentors Section */}
-            <div className="footer-col">
-              <p className="footer-heading">Mentors</p>
-              <ul className="footer-list">
-                <li>
-                  <a className="footer-link">Bill Kendal</a>
-                </li>
-                <li>
-                  <a className="footer-link">Don Baker</a>
-                </li>
-                <li>
-                  <a className="footer-link">Daniel Brunson</a>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="footer-bottom">
-          <p className="footer-copy">CHATFIELD ROBOTICS</p>
+          <p className="footer-copy">
+            © {new Date().getFullYear()} Chatfield Robotics · FRC Team 9068
+            Resonance
+          </p>
         </div>
       </div>
     </footer>

@@ -1,3 +1,4 @@
+import "../Main.css";
 import React, { useEffect, useState } from "react";
 import SHA256 from "crypto-js/sha256";
 
@@ -121,7 +122,7 @@ export default function Upload() {
       <div
         style={{
           textAlign: "center",
-          marginTop: "120px",
+          marginTop: "4rem",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -134,12 +135,12 @@ export default function Upload() {
             type="password"
             name="password"
             placeholder="Password"
-            className="border rounded-md px-3 py-2"
+            className="bg-[#141414] border border-[#6E0B12] rounded-full px-4 py-2 text-[#F5F5F5] focus:border-[#B5121B] outline-none"
             required
           />
           <button
             type="submit"
-            className="bg-blue-500 text-white rounded-md px-4 py-2 ml-2 hover:bg-blue-600"
+            className="nav-pill nav-pill--filled ml-2"
           >
             Unlock
           </button>
@@ -149,8 +150,8 @@ export default function Upload() {
   }
 
   return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h1 className="text-2xl font-bold mb-6">Cloudinary Upload Widget</h1>
+    <div style={{ textAlign: "center", marginTop: "4rem" }}>
+      <h1 className="text-2xl font-bold mb-6">Upload Images</h1>
 
       <div style={{ marginTop: "20px" }}>
         <label htmlFor="presetSelect" className="mr-2 font-semibold">
@@ -160,7 +161,7 @@ export default function Upload() {
           id="presetSelect"
           value={selectedPreset}
           onChange={(e) => setSelectedPreset(e.target.value)}
-          className="border rounded-md px-2 py-1"
+          className="bg-[#141414] border border-[#6E0B12] rounded-md px-2 py-1 text-[#F5F5F5]"
         >
           {uploadPresets.map((preset) => (
             <option key={preset.value} value={preset.value}>
@@ -171,7 +172,7 @@ export default function Upload() {
       </div>
 
       <button
-        className="bg-blue-500 rounded-md text-white mt-6 px-5 py-2 hover:bg-blue-600"
+        className="nav-pill nav-pill--filled mt-6"
         onClick={handleUploadClick}
         disabled={!scriptLoaded}
       >

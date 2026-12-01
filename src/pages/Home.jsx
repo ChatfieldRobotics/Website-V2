@@ -1,6 +1,6 @@
 import "@splidejs/react-splide/css";
 import "../Main.css";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   animate,
   motion,
@@ -11,10 +11,7 @@ import {
 } from "framer-motion";
 import SponsorScroller from "../components/sponsorSlider";
 
-const TOPBAR_HEIGHT_FALLBACK = 120;
 
-// Cancels any space the layout leaves above the page so the hero starts at the very top.
-const PULL_UP_TO_TOP = true;
 
 // Swap these for your own photos (a path in /public or an imported file).
 // Set one to null to turn that backdrop off.
@@ -23,10 +20,10 @@ const ABOUT_BG = "/images/about-bg.jpg";
 const LOGO = "/images/logos/resonance-number.webp";
 
 const ABOUT_TEXT =
-  "Chatfield Robotics was founded in 2018 to participate in the FIRST Tech Challenge (FTC), and now competes in FIRST Robotics Competition (FRC) as Team 9068 The Chargers. The team is student-run and operates out of Chatfield Senior High School, striving to prepare students for excellence in STEM through the development of industry-level skills in engineering, programming, marketing, and leadership fields. Chatfield Robotics also seeks to inspire a passion for STEM in the community via numerous community outreach programs, including cooperation with local organizations and STEM summer camps for middle school students.";
+  "Chatfield Robotics was founded in 2018 to participate in the FIRST Tech Challenge (FTC), and now competes in FIRST Robotics Competition (FRC) as Team 9068 Resonance. The team is student-run and operates out of Chatfield Senior High School, striving to prepare students for excellence in STEM through the development of industry-level skills in engineering, programming, marketing, and leadership fields. Chatfield Robotics also seeks to inspire a passion for STEM in the community via numerous community outreach programs, including cooperation with local organizations and STEM summer camps for middle school students.";
 
 const STATS = [
-  { value: 50, suffix: "+", label: "Members educated" },
+  { value: 2, suffix: "nd", label: "Ranked in CO" },
   { value: 2, suffix: "×", label: "World Championship attendee" },
   { value: 1, suffix: "×", label: "Tournament winner, and counting" },
   { value: 7, suffix: "×", label: "Tournament competitor" },
@@ -349,27 +346,12 @@ function CountUp({ value, suffix }) {
 export default function Home() {
   const rootRef = useRef(null);
 
-  useLayoutEffect(() => {
-    const el = rootRef.current;
-    if (!PULL_UP_TO_TOP || !el) return;
-    const fit = () => {
-      el.style.marginTop = "0px";
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      el.style.marginTop = `${-Math.max(0, top)}px`;
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => {
-      window.removeEventListener("resize", fit);
-      el.style.marginTop = "";
-    };
-  }, []);
 
   return (
     <div
       ref={rootRef}
-      className="hm"
-      style={{ "--topbar": `${TOPBAR_HEIGHT_FALLBACK}px` }}
+      className="hm full-bleed"
+      style={{ "--topbar": "var(--header-h)" }}
     >
       <style>{CSS}</style>
 
@@ -377,7 +359,7 @@ export default function Home() {
         <div className="hm-hero-inner">
           <Rise delay={0.1}>
             <h1 className="hm-title">
-              <img className="hm-logo" src={LOGO} alt="Chatfield Robotics" />
+              <img className="hm-logo" src={LOGO} alt="Team Resonance 9068, Chatfield Robotics" />
             </h1>
           </Rise>
           <Rise delay={0.2}>
