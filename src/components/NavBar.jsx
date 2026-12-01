@@ -63,17 +63,30 @@ header.site-header {
   padding: 0;
 }
 
-.site-header .nav-row .nav-side--left {
-  justify-content: flex-end;
+/* Spread each side's buttons evenly across its half of the bar */
+.site-header .nav-row .nav-side--left,
+.site-header .nav-row .nav-side--right {
+  justify-content: space-evenly;
 }
 
-.site-header .nav-row .nav-side--right {
-  justify-content: flex-start;
+/* Bar height: vertical padding + logo size, no extra space under the logo */
+header.site-header {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-header .nav-row .nav-brand {
+  margin-bottom: 0;
+}
+
+.site-header .nav-logo {
+  height: 5rem;
 }
 
 .site-header .nav-pill {
-  padding: 0.6rem 1.1rem;
+  padding: 0.75rem 1.4rem;
   border-radius: 0.5rem;
+  font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -82,21 +95,102 @@ header.site-header {
   white-space: nowrap;
 }
 
+.site-header .nav-burger,
+.site-header .nav-mobile {
+  display: none;
+}
+
 @media (max-width: 820px) {
   .site-header .nav-row {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem 0.75rem;
+    justify-content: space-between;
   }
 
   .site-header .nav-row .nav-side {
-    display: contents;
+    display: none;
   }
 
   .site-header .nav-row .nav-brand {
-    flex-basis: 100%;
-    order: -1;
+    justify-content: flex-start;
+  }
+
+  .site-header .nav-logo {
+    height: 2.75rem;
+  }
+
+  .site-header .nav-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.6rem;
+    background: transparent;
+    border: 1px solid var(--red-dark);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .site-header .nav-burger span {
+    display: block;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .site-header .nav-burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .site-header .nav-burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .site-header .nav-burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .site-header .nav-mobile {
+    display: block;
+    overflow: hidden;
+    max-width: 80rem;
+    margin: 0 auto;
+  }
+
+  .site-header .nav-mobile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0.25rem;
+  }
+
+  .site-header .nav-mobile-label {
+    padding: 0.75rem 0.25rem 0.25rem;
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .site-header .nav-mobile a {
+    display: block;
+    padding: 0.65rem 0.25rem;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(110, 11, 18, 0.35);
+  }
+
+  .site-header .nav-mobile a.active {
+    color: var(--red);
+  }
+
+  .site-header .nav-mobile a.nav-pill--filled {
+    margin-top: 1rem;
+    border: 0;
+    border-radius: 999px;
+    text-align: center;
   }
 }
 `;
@@ -147,6 +241,7 @@ export default function NavBar() {
   }, []);
 
   const programsOpen = openDropdown === "programs";
+  const mobileOpen = openDropdown === "mobile";
   const mediaOpen = openDropdown === "media";
   const close = () => setOpenDropdown(null);
 
@@ -286,7 +381,52 @@ export default function NavBar() {
                 Donate
               </a>
             </div>
+            <button
+              type="button"
+              className="nav-burger"
+              aria-label="Menu"
+              aria-expanded={mobileOpen}
+              aria-controls="nav-mobile"
+              onClick={() => toggleDropdown("mobile")}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
           </nav>
+
+          <AnimatePresence initial={false}>
+            {mobileOpen && (
+              <motion.div
+                id="nav-mobile"
+                className="nav-mobile"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+              >
+                <ul>
+                  <li><NavLink to="/" end onClick={close}>Home</NavLink></li>
+                  <li><NavLink to="/sponsorUs" onClick={close}>Sponsor Us</NavLink></li>
+                  <li className="nav-mobile-label">Programs</li>
+                  <li><NavLink to="/programs" onClick={close}>All Programs</NavLink></li>
+                  <li><a href="https://book.stripe.com/4gM3cvg1yf2B1PZ9nJ3cc01">Summer Camp</a></li>
+                  <li><a href="https://scout.bergsmaservers.win">Scouting</a></li>
+                  <li className="nav-mobile-label">Media</li>
+                  <li><NavLink to="/season2026" onClick={close}>2026 Season</NavLink></li>
+                  <li><NavLink to="/season2025" onClick={close}>2025 Season</NavLink></li>
+                  <li>
+                    <a
+                      href="https://buy.stripe.com/14AdR95mUbQp9ir1Vh3cc00"
+                      className="nav-pill nav-pill--filled"
+                    >
+                      Donate
+                    </a>
+                  </li>
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </MotionConfig>
       </header>
     </>

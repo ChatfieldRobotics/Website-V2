@@ -12,7 +12,7 @@ import SponsorScroller from "../components/sponsorSlider";
 
 // Swap these for your own photos. Set one to null to turn that image off.
 const HERO_IMAGE = "/images/backgrounds/kcmt-2026.jpg";
-const CTA_BG = "/images/about-bg.jpg";
+const CTA_BG = "/images/backgrounds/robot-shooting.webp";
 
 const CONTACT_EMAIL = "chatfieldrobotics@gmail.com";
 const MAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=Sponsoring%20Chatfield%20Robotics`;
@@ -102,7 +102,6 @@ const STEPS = [
 ];
 
 const CSS = `
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap");
 
 .su {
   --black: #080808;

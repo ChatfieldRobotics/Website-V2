@@ -6,7 +6,6 @@ import Footer from "/src/components/Footer";
 import Home from "./pages/Home";
 import Programs from "./pages/Programs";
 import Donate from "./pages/Donate";
-import Upload from "./pages/Upload";
 import SeasonImages from "./pages/SeasonImages";
 import SponsorUs from "./pages/SponsorUs";
 import NotFound from "./pages/NotFound";
@@ -20,7 +19,7 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div className="min-h-screen flex flex-col">
       <NavBar />
       <main className="site-main flex-grow">
         <AnimatePresence mode="wait">
@@ -43,7 +42,6 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/programs" element={<Programs />} />
               <Route path="/donate" element={<Donate />} />
-              <Route path="/upload" element={<Upload />} />
               <Route path="/summerCamp" element={<Navigate to="/programs" replace />} />
               <Route path="/sponsorUs" element={<SponsorUs />} />
               <Route path="*" element={<NotFound />} />

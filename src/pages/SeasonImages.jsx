@@ -111,16 +111,19 @@ export default function SeasonImages({ season }) {
             {images.map((img) => {
               const isSelected = selectedIds.includes(img.public_id);
               return (
-                <div
+                <button
+                  type="button"
                   key={img.public_id}
                   onClick={() => toggleSelect(img.public_id)}
-                  className={`group relative bg-[#141414] rounded-xl overflow-hidden shadow-lg border-2 transition-all duration-300 cursor-pointer ${
+                  aria-pressed={isSelected}
+                  className={`group relative block w-full p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white bg-[#141414] rounded-xl overflow-hidden shadow-lg border-2 transition-all duration-300 cursor-pointer ${
                     isSelected ? "border-[#B5121B]" : "border-[#2a2a2a]"
                   }`}
                 >
                   <img
                     src={`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/c_fill,w_600,h_600,g_auto/v${img.version}/${img.public_id}.${img.format}`}
                     alt={`${season} season photo`}
+                    loading="lazy"
                     className={`w-full h-72 object-cover transition-opacity duration-300 ${
                       isSelected ? "opacity-100" : "opacity-80 group-hover:opacity-100"
                     }`}
@@ -138,7 +141,7 @@ export default function SeasonImages({ season }) {
                   </div>
 
                   <div className="absolute bottom-0 left-0 w-full h-1.5 bg-[#B5121B] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                </div>
+                </button>
               );
             })}
           </div>

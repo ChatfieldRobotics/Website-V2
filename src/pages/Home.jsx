@@ -9,14 +9,15 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { Link } from "react-router-dom";
 import SponsorScroller from "../components/sponsorSlider";
 
 
 
 // Swap these for your own photos (a path in /public or an imported file).
 // Set one to null to turn that backdrop off.
-const HERO_BG = "/images/backgrounds/field.webp";
-const ABOUT_BG = "/images/about-bg.jpg";
+const HERO_BG = "/images/backgrounds/hero-9068.webp";
+const ABOUT_BG = "/images/backgrounds/closeup-bot.webp";
 const LOGO = "/images/logos/resonance-number.webp";
 
 const ABOUT_TEXT =
@@ -30,7 +31,6 @@ const STATS = [
 ];
 
 const CSS = `
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap");
 
 .hm {
   --black: #080808;
@@ -372,11 +372,11 @@ export default function Home() {
             </p>
           </Rise>
           <Rise delay={0.4} className="hm-actions">
-            <a className="hm-btn hm-btn--solid" href="#about">
-              About us
-            </a>
-            <a className="hm-btn hm-btn--line" href="#sponsors">
-              Our sponsors
+            <Link className="hm-btn hm-btn--solid" to="/sponsorUs">
+              Sponsor us
+            </Link>
+            <a className="hm-btn hm-btn--line" href="#about">
+              About the team
             </a>
           </Rise>
         </div>

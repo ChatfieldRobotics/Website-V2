@@ -51,20 +51,28 @@ body {
   color: var(--text);
 }
 
-/* Hide the page scrollbar only while the home page is mounted */
-html:has(.home),
-html:has(.home) body,
-html:has(.home) #root {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+/* Themed page scrollbar */
+html {
+  scrollbar-color: var(--red-dark) var(--bg);
+  scrollbar-width: thin;
 }
 
-html:has(.home)::-webkit-scrollbar,
-html:has(.home) body::-webkit-scrollbar,
-html:has(.home) #root::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--red-dark);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
 }
 
 .home-main {
@@ -590,10 +598,15 @@ html:has(.home) #root::-webkit-scrollbar {
 }
 
 .footer-columns {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .footer-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .footer-col {
