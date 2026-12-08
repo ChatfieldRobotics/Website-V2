@@ -9,6 +9,7 @@ import Donate from "./pages/Donate";
 import SeasonImages from "./pages/SeasonImages";
 import SponsorUs from "./pages/SponsorUs";
 import NotFound from "./pages/NotFound";
+import Test from "./pages/test";
 
 export default function App() {
   const location = useLocation();
@@ -42,9 +43,13 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/programs" element={<Programs />} />
               <Route path="/donate" element={<Donate />} />
-              <Route path="/summerCamp" element={<Navigate to="/programs" replace />} />
+              <Route
+                path="/summerCamp"
+                element={<Navigate to="/programs" replace />}
+              />
               <Route path="/sponsorUs" element={<SponsorUs />} />
               <Route path="*" element={<NotFound />} />
+              <Route path="/test" element={<Test />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
