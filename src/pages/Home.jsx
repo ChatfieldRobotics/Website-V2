@@ -17,7 +17,6 @@ import SponsorScroller from "../components/sponsorSlider";
 // Swap these for your own photos (a path in /public or an imported file).
 // Set one to null to turn that backdrop off.
 const HERO_BG = "/images/backgrounds/hero-9068.webp";
-const ABOUT_BG = "/images/backgrounds/closeup-bot.webp";
 const LOGO = "/images/logos/resonance-number.webp";
 
 const ABOUT_TEXT =
@@ -221,7 +220,9 @@ const CSS = `
 
 .hm-about {
   padding: clamp(5rem, 14vw, 10rem) 0;
+  background: var(--black);
 }
+
 
 .hm-about-inner {
   max-width: 76rem;
@@ -395,12 +396,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ParallaxSection
-        id="about"
-        className="hm-about"
-        image={ABOUT_BG}
-        dim={0.72}
-      >
+      <ParallaxSection id="about" className="hm-about">
         <div className="hm-about-inner">
           <h2 className="hm-h2">About Us</h2>
           <div className="hm-bar" />

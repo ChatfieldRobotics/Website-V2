@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import NavBar from "/src/components/NavBar";
 import Footer from "/src/components/Footer";
+import PasswordGate from "./components/PasswordGate";
 import Home from "./pages/Home";
 const Programs = lazy(() => import("./pages/Programs"));
 const Donate = lazy(() => import("./pages/Donate"));
@@ -36,11 +37,19 @@ export default function App() {
             <Routes location={location} key={location.pathname}>
               <Route
                 path="/season2025"
-                element={<SeasonImages season="2025" />}
+                element={
+                  <PasswordGate>
+                    <SeasonImages season="2025" />
+                  </PasswordGate>
+                }
               />
               <Route
                 path="/season2026"
-                element={<SeasonImages season="2026" />}
+                element={
+                  <PasswordGate>
+                    <SeasonImages season="2026" />
+                  </PasswordGate>
+                }
               />
               <Route path="/" element={<Home />} />
               <Route path="/programs" element={<Programs />} />

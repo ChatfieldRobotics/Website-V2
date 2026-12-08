@@ -1,24 +1,33 @@
+// Logos are imported (not in /public) so each build gives them a content-hashed
+// filename: a replaced logo can't get stuck in a browser or Cloudflare cache.
+import yeaLogo from "../assets/sponsors/yea.webp";
+import geneHaasLogo from "../assets/sponsors/gene-haas.webp";
+import frcTeesLogo from "../assets/sponsors/FRCTees.webp";
+import fabworksLogo from "../assets/sponsors/fabworks.webp";
+import medtronicLogo from "../assets/sponsors/medtronic.webp";
+import rmfgLogo from "../assets/sponsors/rmfg.webp";
+
 export const sponsors = [
-  { name: "YEA", logo: "/images/logos/yea.webp", url: "https://yeausa.org/" },
+  { name: "YEA", logo: yeaLogo, url: "https://youngengineers.us/" },
   {
     name: "Gene Haas",
-    logo: "/images/logos/gene-haas.webp",
+    logo: geneHaasLogo,
     url: "https://www.ghaasfoundation.org/",
   },
-  { name: "FRCTees", logo: "/images/logos/FRCTees.webp", url: "https://frctees.com/" },
+  { name: "FRCTees", logo: frcTeesLogo, url: "https://frctees.com/" },
   {
     name: "Fabworks",
-    logo: "/images/logos/fabworks.webp",
+    logo: fabworksLogo,
     url: "https://www.fabworks.com/",
   },
   {
     name: "Medtronic",
-    logo: "/images/logos/medtronic.webp",
+    logo: medtronicLogo,
     url: "https://www.medtronic.com/",
   },
   {
     name: "RMFG",
-    logo: "/images/logos/rmfg.webp",
+    logo: rmfgLogo,
     url: "https://www.rmfg.com/",
   },
 ];
@@ -53,8 +62,9 @@ const CSS = `
 
 .ss-tile {
   flex: none;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
   box-sizing: border-box;
   width: 200px;
   height: 100px;
@@ -77,11 +87,12 @@ a.ss-tile:focus-visible {
 
 .ss-logo {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
+  /* Fill the tile's content box; contain centers the artwork in it */
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   object-fit: contain;
+  object-position: center;
   opacity: 0.9;
   filter: brightness(0) invert(1);
 }

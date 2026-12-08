@@ -226,11 +226,13 @@ export default function NavBar() {
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
-    const set = () =>
-      document.documentElement.style.setProperty(
-        "--header-h",
-        `${el.offsetHeight}px`
-      );
+    // Leave the open mobile menu out: it overlays the page, so counting it
+    // would push every page down (and feed back into the menu's max-height).
+    const set = () => {
+      const menu = el.querySelector(".nav-mobile");
+      const h = el.offsetHeight - (menu ? menu.offsetHeight : 0);
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    };
     set();
     const ro = new ResizeObserver(set);
     ro.observe(el);
