@@ -152,7 +152,12 @@ header.site-header {
 
   .site-header .nav-mobile {
     display: block;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Never taller than the screen: scroll inside the menu on short phones */
+    max-height: calc(100svh - var(--header-h, 4.5rem) - 1rem);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     max-width: 80rem;
     margin: 0 auto;
   }
@@ -174,6 +179,7 @@ header.site-header {
 
   .site-header .nav-mobile a {
     display: block;
+    min-height: 2.75rem;
     padding: 0.65rem 0.25rem;
     color: var(--text);
     font-size: 1.1rem;
@@ -243,6 +249,7 @@ export default function NavBar() {
   const programsOpen = openDropdown === "programs";
   const mobileOpen = openDropdown === "mobile";
   const mediaOpen = openDropdown === "media";
+  const sponsorsOpen = openDropdown === "sponsors";
   const close = () => setOpenDropdown(null);
 
   return (
@@ -314,9 +321,59 @@ export default function NavBar() {
                 </AnimatePresence>
               </div>
 
-              <NavLink to="/sponsorUs" className="nav-pill">
-                Sponsor Us
-              </NavLink>
+              {/* Sponsors Dropdown */}
+              <div className="nav-dropdown">
+                <button
+                  type="button"
+                  onClick={() => toggleDropdown("sponsors")}
+                  className="nav-pill"
+                  aria-expanded={sponsorsOpen}
+                  aria-haspopup="true"
+                >
+                  Sponsors{" "}
+                  <motion.span
+                    animate={{ rotate: sponsorsOpen ? 180 : 0 }}
+                    transition={SPRING}
+                    className="nav-caret"
+                  >
+                    ▾
+                  </motion.span>
+                </button>
+
+                <AnimatePresence>
+                  {sponsorsOpen && (
+                    <motion.div
+                      variants={DROPDOWN}
+                      initial="hidden"
+                      animate="show"
+                      exit="exit"
+                      style={{ x: "-50%" }}
+                      className="nav-menu"
+                    >
+                      <motion.div variants={WIPE} className="nav-menu-panel">
+                        <motion.div variants={ITEM} className="nav-menu-item">
+                          <NavLink
+                            to="/sponsors"
+                            className="nav-menu-link"
+                            onClick={close}
+                          >
+                            Current Sponsors
+                          </NavLink>
+                        </motion.div>
+                        <motion.div variants={ITEM} className="nav-menu-item">
+                          <NavLink
+                            to="/sponsorUs"
+                            className="nav-menu-link"
+                            onClick={close}
+                          >
+                            Sponsor Us
+                          </NavLink>
+                        </motion.div>
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
 
             <div className="nav-brand">
@@ -409,6 +466,8 @@ export default function NavBar() {
               >
                 <ul>
                   <li><NavLink to="/" end onClick={close}>Home</NavLink></li>
+                  <li className="nav-mobile-label">Sponsors</li>
+                  <li><NavLink to="/sponsors" onClick={close}>Current Sponsors</NavLink></li>
                   <li><NavLink to="/sponsorUs" onClick={close}>Sponsor Us</NavLink></li>
                   <li className="nav-mobile-label">Programs</li>
                   <li><NavLink to="/programs" onClick={close}>All Programs</NavLink></li>

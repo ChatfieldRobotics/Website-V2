@@ -16,6 +16,8 @@ const CTA_BG = "/images/backgrounds/robot-shooting.webp";
 
 const CONTACT_EMAIL = "chatfieldrobotics@gmail.com";
 const MAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=Sponsoring%20Chatfield%20Robotics`;
+const PACKET_URL =
+  "https://drive.google.com/uc?export=download&id=1vi9BiKUBHrFVeGXdn7kzMv4PDqfVfnyz";
 const DONATE_URL = "https://buy.stripe.com/14AdR95mUbQp9ir1Vh3cc00";
 
 const REASONS = [
@@ -566,6 +568,14 @@ export default function SponsorUs() {
             <a className="su-btn su-btn--line" href="#why">
               Why sponsor us
             </a>
+            <a
+              className="su-btn su-btn--line"
+              href={PACKET_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download sponsorship packet
+            </a>
           </Rise>
         </div>
 
@@ -684,6 +694,14 @@ export default function SponsorUs() {
           <div className="su-actions">
             <a className="su-btn su-btn--solid" href={MAIL_LINK}>
               Email us
+            </a>
+            <a
+              className="su-btn su-btn--line"
+              href={PACKET_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Sponsorship packet
             </a>
             <a className="su-btn su-btn--line" href={DONATE_URL} target="_blank" rel="noopener noreferrer">
               Donate

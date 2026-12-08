@@ -1,11 +1,25 @@
-const sponsors = [
-  { name: "YEA", logo: "/images/logos/yea.webp" },
-  { name: "Gene Haas", logo: "/images/logos/gene-haas.webp" },
-  { name: "FRCTees", logo: "/images/logos/FRCTees.webp" },
+export const sponsors = [
+  { name: "YEA", logo: "/images/logos/yea.webp", url: "https://yeausa.org/" },
+  {
+    name: "Gene Haas",
+    logo: "/images/logos/gene-haas.webp",
+    url: "https://www.ghaasfoundation.org/",
+  },
+  { name: "FRCTees", logo: "/images/logos/FRCTees.webp", url: "https://frctees.com/" },
   {
     name: "Fabworks",
     logo: "/images/logos/fabworks.webp",
     url: "https://www.fabworks.com/",
+  },
+  {
+    name: "Medtronic",
+    logo: "/images/logos/medtronic.webp",
+    url: "https://www.medtronic.com/",
+  },
+  {
+    name: "RMFG",
+    logo: "/images/logos/rmfg.webp",
+    url: "https://www.rmfg.com/",
   },
 ];
 
@@ -46,13 +60,14 @@ const CSS = `
   height: 100px;
   margin-right: 1.25rem;
   padding: 1.1rem 1.5rem;
-  background: #F5F5F5;
-  border-radius: 0.5rem;
-  transition: box-shadow 0.2s;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.75rem;
+  transition: border-color 0.2s;
 }
 
 a.ss-tile:hover {
-  box-shadow: 0 0 0 3px #B5121B;
+  border-color: #B5121B;
 }
 
 a.ss-tile:focus-visible {
@@ -67,6 +82,8 @@ a.ss-tile:focus-visible {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  opacity: 0.9;
+  filter: brightness(0) invert(1);
 }
 
 @media (max-width: 600px) {
@@ -79,14 +96,9 @@ a.ss-tile:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ss-viewport {
-    overflow-x: auto;
-  }
+  /* Keep it moving (the logos would otherwise sit off-screen), just slower */
   .ss-track {
-    animation: none;
-  }
-  .ss-dup {
-    display: none;
+    animation-duration: calc(var(--ss-duration) * 3) !important;
   }
 }
 `;
@@ -101,6 +113,7 @@ export default function SponsorScroller() {
           className="ss-track"
           style={{
             animationDuration: `${sponsors.length * SECONDS_PER_SPONSOR}s`,
+            "--ss-duration": `${sponsors.length * SECONDS_PER_SPONSOR}s`,
           }}
         >
           {allSponsors.map((sponsor, index) => {
@@ -113,8 +126,6 @@ export default function SponsorScroller() {
                 src={sponsor.logo}
                 alt={dup ? "" : sponsor.name}
                 draggable={false}
-                loading="lazy"
-                decoding="async"
               />
             );
 

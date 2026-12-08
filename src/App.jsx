@@ -8,6 +8,7 @@ const Programs = lazy(() => import("./pages/Programs"));
 const Donate = lazy(() => import("./pages/Donate"));
 const SeasonImages = lazy(() => import("./pages/SeasonImages"));
 const SponsorUs = lazy(() => import("./pages/SponsorUs"));
+const Sponsors = lazy(() => import("./pages/Sponsors"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Test = lazy(() => import("./pages/test"));
 
@@ -20,7 +21,7 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-[100svh] flex flex-col">
       <NavBar />
       <main className="site-main flex-grow">
         <AnimatePresence mode="wait">
@@ -48,6 +49,7 @@ export default function App() {
                 path="/summerCamp"
                 element={<Navigate to="/programs" replace />}
               />
+              <Route path="/sponsors" element={<Sponsors />} />
               <Route path="/sponsorUs" element={<SponsorUs />} />
               <Route path="*" element={<NotFound />} />
               <Route path="/test" element={<Test />} />
