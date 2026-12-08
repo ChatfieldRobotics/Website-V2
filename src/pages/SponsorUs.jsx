@@ -685,7 +685,7 @@ export default function SponsorUs() {
             <a className="su-btn su-btn--solid" href={MAIL_LINK}>
               Email us
             </a>
-            <a className="su-btn su-btn--line" href={DONATE_URL}>
+            <a className="su-btn su-btn--line" href={DONATE_URL} target="_blank" rel="noopener noreferrer">
               Donate
             </a>
           </div>

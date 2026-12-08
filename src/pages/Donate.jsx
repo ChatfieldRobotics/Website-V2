@@ -15,6 +15,8 @@ export default function Donate() {
       <div className="flex flex-wrap gap-4 mt-8">
         <a
           href={DONATE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="px-6 py-3 rounded-full bg-[#B5121B] hover:bg-[#6E0B12] font-bold"
         >
           Donate now

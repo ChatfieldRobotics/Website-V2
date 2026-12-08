@@ -1,10 +1,10 @@
 const sponsors = [
-  { name: "YEA", logo: "/images/logos/yea.png" },
-  { name: "Gene Haas", logo: "/images/logos/gene-haas.png" },
-  { name: "FRCTees", logo: "/images/logos/FRCTees.png" },
+  { name: "YEA", logo: "/images/logos/yea.webp" },
+  { name: "Gene Haas", logo: "/images/logos/gene-haas.webp" },
+  { name: "FRCTees", logo: "/images/logos/FRCTees.webp" },
   {
     name: "Fabworks",
-    logo: "/images/logos/fabworks.png",
+    logo: "/images/logos/fabworks.webp",
     url: "https://www.fabworks.com/",
   },
 ];
@@ -113,6 +113,8 @@ export default function SponsorScroller() {
                 src={sponsor.logo}
                 alt={dup ? "" : sponsor.name}
                 draggable={false}
+                loading="lazy"
+                decoding="async"
               />
             );
 

@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import logo from "../assets/logos/Resonance.png";
+import logo from "../assets/logos/Resonance.webp";
 import "../Main.css";
 
 // Same spring as the homepage rows: stiff, slightly under-damped
@@ -376,6 +376,8 @@ export default function NavBar() {
               {/* Donate: filled so it reads as the main action */}
               <a
                 href="https://buy.stripe.com/14AdR95mUbQp9ir1Vh3cc00"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="nav-pill nav-pill--filled"
               >
                 Donate
@@ -418,6 +420,8 @@ export default function NavBar() {
                   <li>
                     <a
                       href="https://buy.stripe.com/14AdR95mUbQp9ir1Vh3cc00"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="nav-pill nav-pill--filled"
                     >
                       Donate

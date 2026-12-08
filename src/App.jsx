@@ -1,15 +1,15 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import NavBar from "/src/components/NavBar";
 import Footer from "/src/components/Footer";
 import Home from "./pages/Home";
-import Programs from "./pages/Programs";
-import Donate from "./pages/Donate";
-import SeasonImages from "./pages/SeasonImages";
-import SponsorUs from "./pages/SponsorUs";
-import NotFound from "./pages/NotFound";
-import Test from "./pages/test";
+const Programs = lazy(() => import("./pages/Programs"));
+const Donate = lazy(() => import("./pages/Donate"));
+const SeasonImages = lazy(() => import("./pages/SeasonImages"));
+const SponsorUs = lazy(() => import("./pages/SponsorUs"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Test = lazy(() => import("./pages/test"));
 
 export default function App() {
   const location = useLocation();
@@ -31,6 +31,7 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
+            <Suspense fallback={null}>
             <Routes location={location} key={location.pathname}>
               <Route
                 path="/season2025"
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
               <Route path="/test" element={<Test />} />
             </Routes>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
