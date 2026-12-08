@@ -1,0 +1,60 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Fails if package.json and package-lock.json are out of sync.
+      - run: npm ci
+
+      # Lint is advisory for now: it has existing errors that predate CI.
+      # Remove continue-on-error once they're cleaned up to make it blocking.
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+      # The breaking-change gate: a failed build stops the deploy.
+      - name: Build
+        run: npm run build
+
+      # GitHub Pages has no SPA routing; serve index.html for deep links
+      # like /programs so refreshes and shared links don't 404.
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
