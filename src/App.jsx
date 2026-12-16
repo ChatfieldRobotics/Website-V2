@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import NavBar from "/src/components/NavBar";
 import Footer from "/src/components/Footer";
 import PasswordGate from "./components/PasswordGate";
+import { PageSkeleton } from "./components/motion";
 import Home from "./pages/Home";
 const Programs = lazy(() => import("./pages/Programs"));
 const Donate = lazy(() => import("./pages/Donate"));
@@ -11,7 +12,17 @@ const SeasonImages = lazy(() => import("./pages/SeasonImages"));
 const SponsorUs = lazy(() => import("./pages/SponsorUs"));
 const Sponsors = lazy(() => import("./pages/Sponsors"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const Test = lazy(() => import("./pages/test"));
+
+const SITE = "Team Resonance 9068 | Chatfield Robotics";
+const TITLES = {
+  "/": SITE,
+  "/programs": "Programs",
+  "/donate": "Donate",
+  "/sponsorUs": "Sponsor Us",
+  "/sponsors": "Current Sponsors",
+  "/season2025": "2025 Season Photos",
+  "/season2026": "2026 Season Photos",
+};
 
 export default function App() {
   const location = useLocation();
@@ -20,6 +31,13 @@ export default function App() {
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
+
+  // Name each page in the browser tab / history / bookmarks
+  useEffect(() => {
+    const t = TITLES[location.pathname];
+    document.title =
+      t === SITE ? SITE : `${t ?? "Page Not Found"} | Team Resonance 9068`;
+  }, [location.pathname]);
 
   return (
     <div className="min-h-[100svh] flex flex-col">
@@ -33,7 +51,7 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
-            <Suspense fallback={null}>
+            <Suspense fallback={<PageSkeleton />}>
             <Routes location={location} key={location.pathname}>
               <Route
                 path="/season2025"
@@ -61,7 +79,6 @@ export default function App() {
               <Route path="/sponsors" element={<Sponsors />} />
               <Route path="/sponsorUs" element={<SponsorUs />} />
               <Route path="*" element={<NotFound />} />
-              <Route path="/test" element={<Test />} />
             </Routes>
             </Suspense>
           </motion.div>

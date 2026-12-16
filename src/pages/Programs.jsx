@@ -1,3 +1,5 @@
+import { Rise } from "../components/motion";
+
 const PROGRAMS = [
   {
     title: "Summer Camp",
@@ -16,11 +18,15 @@ const PROGRAMS = [
 export default function Programs() {
   return (
     <section className="max-w-5xl mx-auto px-6 py-16 text-[#F5F5F5]">
-      <h1 className="text-5xl font-extrabold uppercase">Programs</h1>
-      <div className="w-28 h-1.5 bg-[#B5121B] rounded my-6" />
+      <Rise as="h1" className="text-5xl font-extrabold uppercase">
+        Programs
+      </Rise>
+      <Rise delay={0.1} className="w-28 h-1.5 bg-[#B5121B] rounded my-6" />
       <div className="grid gap-6 sm:grid-cols-2">
-        {PROGRAMS.map((p) => (
-          <article
+        {PROGRAMS.map((p, i) => (
+          <Rise
+            as="article"
+            delay={0.2 + i * 0.1}
             key={p.title}
             className="bg-[#141414] border border-[#6E0B12] rounded-xl p-6 flex flex-col"
           >
@@ -28,11 +34,13 @@ export default function Programs() {
             <p className="text-[#BFC3C7] mt-3 flex-grow">{p.text}</p>
             <a
               href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-6 self-start px-5 py-2 rounded-full bg-[#B5121B] hover:bg-[#6E0B12] font-bold"
             >
               {p.cta}
             </a>
-          </article>
+          </Rise>
         ))}
       </div>
     </section>

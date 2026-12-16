@@ -11,12 +11,14 @@ import {
 } from "framer-motion";
 import { Link } from "react-router-dom";
 import SponsorScroller from "../components/sponsorSlider";
+import { Rise } from "../components/motion";
 
 
 
 // Swap these for your own photos (a path in /public or an imported file).
 // Set one to null to turn that backdrop off.
 const HERO_BG = "/images/backgrounds/hero-9068.webp";
+const HERO_BG_SM = "/images/backgrounds/hero-9068-sm.webp"; // phones/tablets
 const LOGO = "/images/logos/resonance-number.webp";
 
 const ABOUT_TEXT =
@@ -68,6 +70,13 @@ const CSS = `
   background-size: cover;
   background-position: center;
   will-change: transform;
+}
+
+/* Smaller photo for narrow screens (falls back to the full one) */
+@media (max-width: 820px) {
+  .hm-par-bg {
+    background-image: var(--img-sm, var(--img));
+  }
 }
 
 .hm-par-dim {
@@ -271,6 +280,7 @@ const CSS = `
 function ParallaxSection({
   id,
   image,
+  imageSm,
   className = "",
   shift = 12,
   dim = 0.55,
@@ -292,7 +302,11 @@ function ParallaxSection({
           <motion.div
             aria-hidden="true"
             className="hm-par-bg"
-            style={{ "--img": `url("${image}")`, y: reduceMotion ? 0 : y }}
+            style={{
+              "--img": `url("${image}")`,
+              ...(imageSm && { "--img-sm": `url("${imageSm}")` }),
+              y: reduceMotion ? 0 : y,
+            }}
           />
           <div
             aria-hidden="true"
@@ -303,20 +317,6 @@ function ParallaxSection({
       )}
       {children}
     </section>
-  );
-}
-
-function Rise({ delay = 0, className, children }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
   );
 }
 
@@ -356,11 +356,23 @@ export default function Home() {
     >
       <style>{CSS}</style>
 
-      <ParallaxSection className="hm-hero" image={HERO_BG} dim={0.5}>
+      <ParallaxSection
+        className="hm-hero"
+        image={HERO_BG}
+        imageSm={HERO_BG_SM}
+        dim={0.5}
+      >
         <div className="hm-hero-inner">
           <Rise delay={0.1}>
             <h1 className="hm-title">
-              <img className="hm-logo" src={LOGO} alt="Team Resonance 9068, Chatfield Robotics" />
+              <img
+              className="hm-logo"
+              src={LOGO}
+              alt="Team Resonance 9068, Chatfield Robotics"
+              width="560"
+              height="560"
+              fetchPriority="high"
+            />
             </h1>
           </Rise>
           <Rise delay={0.2}>

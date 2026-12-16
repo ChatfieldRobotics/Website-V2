@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import "../Main.css";
+import { Rise } from "../components/motion";
 
 export default function NotFound() {
   return (
     <section className="site-footer px-4 py-16">
-      <div className="footer-panel text-center">
+      <Rise className="footer-panel text-center">
         <div className="footer-head">
           <div className="footer-rule"></div>
           <h1 className="footer-title">
@@ -27,7 +28,7 @@ export default function NotFound() {
             Sponsor Us
           </Link>
         </div>
-      </div>
+      </Rise>
     </section>
   );
 }

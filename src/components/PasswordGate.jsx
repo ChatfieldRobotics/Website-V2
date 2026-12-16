@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Rise } from "./motion";
 
 // SHA-256 of the password. Only the hash ships in the bundle, never the
 // password itself. To change it: printf 'newpass' | sha256sum
@@ -38,7 +39,8 @@ export default function PasswordGate({ children }) {
 
   return (
     <section className="min-h-[60vh] flex items-center justify-center px-6 py-16 text-[#F5F5F5]">
-      <form
+      <Rise
+        as="form"
         onSubmit={submit}
         className="w-full max-w-sm bg-[#141414] border border-[#2a2a2a] rounded-xl p-8"
       >
@@ -75,7 +77,7 @@ export default function PasswordGate({ children }) {
         >
           Unlock
         </button>
-      </form>
+      </Rise>
     </section>
   );
 }

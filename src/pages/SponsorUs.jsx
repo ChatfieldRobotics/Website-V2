@@ -7,11 +7,12 @@ import {
   useTransform,
 } from "framer-motion";
 import SponsorScroller from "../components/sponsorSlider";
+import { Rise } from "../components/motion";
 
 
 
 // Swap these for your own photos. Set one to null to turn that image off.
-const HERO_IMAGE = "/images/backgrounds/kcmt-2026.jpg";
+const HERO_IMAGE = "/images/backgrounds/kcmt-2026.webp";
 const CTA_BG = "/images/backgrounds/robot-shooting.webp";
 
 const CONTACT_EMAIL = "chatfieldrobotics@gmail.com";
@@ -515,20 +516,6 @@ function ParallaxBox({
       )}
       {children}
     </Tag>
-  );
-}
-
-function Rise({ delay = 0, className, children }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
   );
 }
 

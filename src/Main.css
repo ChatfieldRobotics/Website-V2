@@ -721,3 +721,7 @@ html::-webkit-scrollbar-thumb:hover {
     max-width: 1536px;
   }
 }
+/* Loading skeleton: fade in late so quick loads never flash it */
+@keyframes skeleton-in {
+  to { opacity: 1; }
+}

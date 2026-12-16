@@ -304,6 +304,8 @@ export default function NavBar() {
                         <motion.div variants={ITEM} className="nav-menu-item">
                           <a
                             href="https://book.stripe.com/4gM3cvg1yf2B1PZ9nJ3cc01"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="nav-menu-link"
                           >
                             Summer Camp
@@ -311,7 +313,9 @@ export default function NavBar() {
                         </motion.div>
                         <motion.div variants={ITEM} className="nav-menu-item">
                           <a
-                            href="https://scout.bergsmaservers.win"
+                            href="https://scout.chatfieldrobotics.org"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="nav-menu-link"
                           >
                             Scouting
@@ -380,7 +384,13 @@ export default function NavBar() {
 
             <div className="nav-brand">
               <Link to="/" className="nav-brand-link">
-                <img src={logo} alt="Team Resonance 9068 home" className="nav-logo" />
+                <img
+                  src={logo}
+                  alt="Team Resonance 9068 home"
+                  className="nav-logo"
+                  width="795"
+                  height="200"
+                />
               </Link>
             </div>
 
@@ -416,7 +426,11 @@ export default function NavBar() {
                     >
                       <motion.div variants={WIPE} className="nav-menu-panel">
                         {["2026", "2025"].map((yr) => (
-                          <motion.div key={yr} variants={ITEM} className="nav-menu-item">
+                          <motion.div
+                            key={yr}
+                            variants={ITEM}
+                            className="nav-menu-item"
+                          >
                             <NavLink
                               to={`/season${yr}`}
                               className="nav-menu-link"
@@ -467,17 +481,57 @@ export default function NavBar() {
                 transition={{ duration: 0.22, ease: "easeOut" }}
               >
                 <ul>
-                  <li><NavLink to="/" end onClick={close}>Home</NavLink></li>
+                  <li>
+                    <NavLink to="/" end onClick={close}>
+                      Home
+                    </NavLink>
+                  </li>
                   <li className="nav-mobile-label">Sponsors</li>
-                  <li><NavLink to="/sponsors" onClick={close}>Current Sponsors</NavLink></li>
-                  <li><NavLink to="/sponsorUs" onClick={close}>Sponsor Us</NavLink></li>
+                  <li>
+                    <NavLink to="/sponsors" onClick={close}>
+                      Current Sponsors
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/sponsorUs" onClick={close}>
+                      Sponsor Us
+                    </NavLink>
+                  </li>
                   <li className="nav-mobile-label">Programs</li>
-                  <li><NavLink to="/programs" onClick={close}>All Programs</NavLink></li>
-                  <li><a href="https://book.stripe.com/4gM3cvg1yf2B1PZ9nJ3cc01">Summer Camp</a></li>
-                  <li><a href="https://scout.bergsmaservers.win">Scouting</a></li>
+                  <li>
+                    <NavLink to="/programs" onClick={close}>
+                      All Programs
+                    </NavLink>
+                  </li>
+                  <li>
+                    <a
+                      href="https://book.stripe.com/4gM3cvg1yf2B1PZ9nJ3cc01"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Summer Camp
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://scout.bergsmaservers.win"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Scouting
+                    </a>
+                  </li>
                   <li className="nav-mobile-label">Media</li>
-                  <li><NavLink to="/season2026" onClick={close}>2026 Season</NavLink></li>
-                  <li><NavLink to="/season2025" onClick={close}>2025 Season</NavLink></li>
+                  <li>
+                    <NavLink to="/season2026" onClick={close}>
+                      2026 Season
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/season2025" onClick={close}>
+                      2025 Season
+                    </NavLink>
+                  </li>
                   <li>
                     <a
                       href="https://buy.stripe.com/14AdR95mUbQp9ir1Vh3cc00"

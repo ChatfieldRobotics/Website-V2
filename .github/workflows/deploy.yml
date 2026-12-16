@@ -29,11 +29,9 @@ jobs:
       # Fails if package.json and package-lock.json are out of sync.
       - run: npm ci
 
-      # Lint is advisory for now: it has existing errors that predate CI.
-      # Remove continue-on-error once they're cleaned up to make it blocking.
+      # Catches unused/undefined variables, unreachable code and hook mistakes.
       - name: Lint
         run: npm run lint
-        continue-on-error: true
 
       # The breaking-change gate: a failed build stops the deploy.
       - name: Build

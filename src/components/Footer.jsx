@@ -62,6 +62,11 @@ function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/sponsors" className="footer-link">
+                    Current Sponsors
+                  </Link>
+                </li>
+                <li>
                   <Link to="/donate" className="footer-link">
                     Donate
                   </Link>
@@ -114,10 +119,7 @@ function Footer() {
 
         {/* Copyright */}
         <div className="footer-bottom">
-          <p className="footer-copy">
-            © {new Date().getFullYear()} Chatfield Robotics · FRC Team 9068
-            Resonance
-          </p>
+          <p className="footer-copy">FRC Team 9068 Resonance</p>
         </div>
       </div>
     </footer>
