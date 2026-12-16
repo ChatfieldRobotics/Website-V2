@@ -1,181 +1,270 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { downloadZip } from "client-zip";
 import { Rise, Skeleton } from "../components/motion";
 
-// Fades a gallery photo in once it has loaded, over a pulsing placeholder.
-function GalleryImage({ className = "", ...props }) {
-  const [loaded, setLoaded] = useState(false);
+const BASE = "https://res.cloudinary.com/dfe5w9fih/image";
+const GRID = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5";
+
+function photoUrl(photo, transform = "") {
+  const id = photo.public_id.split("/").map(encodeURIComponent).join("/");
+  return `${BASE}/upload/${transform}v${photo.version}/${id}.${photo.format}`;
+}
+
+function GalleryImage({ photo, label, preview = false }) {
+  const [status, setStatus] = useState("loading");
+  const transform = preview
+    ? "c_limit,w_2048,h_2048,f_auto,q_auto/"
+    : "c_fill,w_600,h_600,g_auto,f_auto,q_auto/";
+
+  if (status === "error") {
+    return (
+      <button
+        className="relative z-10 site-btn site-btn--line"
+        aria-label={`Retry ${label}`}
+        onClick={() => setStatus("loading")}
+      >
+        Retry
+      </button>
+    );
+  }
+
   return (
     <>
-      {!loaded && <Skeleton className="absolute inset-0 rounded-none" />}
+      {status === "loading" && <Skeleton className="absolute inset-0" />}
       <img
-        {...props}
-        onLoad={() => setLoaded(true)}
-        className={`${className} ${loaded ? "" : "!opacity-0"}`}
+        src={photoUrl(photo, transform)}
+        alt={label}
+        loading={preview ? "eager" : "lazy"}
+        onLoad={() => setStatus("loaded")}
+        onError={() => setStatus("error")}
+        className={`absolute inset-0 w-full h-full transition-opacity ${preview ? "object-contain" : "object-cover"} ${status === "loading" ? "opacity-0" : ""}`}
       />
     </>
   );
 }
 
-export default function SeasonImages({ season }) {
-  const [images, setImages] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [selectedIds, setSelectedIds] = useState([]);
-
-  const CLOUD_NAME = "dfe5w9fih";
-
+function PhotoPreview({ photo, label, close }) {
+  const dialog = useRef(null);
   useEffect(() => {
-    const fetchImages = async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const response = await fetch(
-          `https://res.cloudinary.com/${CLOUD_NAME}/image/list/${season}.json`
-        );
-
-        if (!response.ok) {
-          throw new Error(`No images found with tag: "${season}"`);
-        }
-
-        const data = await response.json();
-        setImages(data.resources);
-      } catch (err) {
-        console.error("Cloudinary Fetch Error:", err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (season) fetchImages();
-  }, [season]);
-
-  const toggleSelect = (publicId) => {
-    setSelectedIds((prev) =>
-      prev.includes(publicId)
-        ? prev.filter((id) => id !== publicId)
-        : [...prev, publicId]
-    );
-  };
-
-  const handleDownload = () => {
-    const toDownload = images.filter((img) => selectedIds.includes(img.public_id));
-
-    // fl_attachment makes Cloudinary send the file as a download, so the
-    // browser saves it instead of opening a tab (which popup blockers stop).
-    // Spaced out because browsers drop rapid back-to-back downloads.
-    toDownload.forEach((img, i) => {
-      setTimeout(() => {
-        const link = document.createElement("a");
-        link.href = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/fl_attachment/v${img.version}/${img.public_id}.${img.format}`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      }, i * 400);
-    });
-  };
-
-  const allSelected = images.length > 0 && selectedIds.length === images.length;
-  const toggleAll = () =>
-    setSelectedIds(allSelected ? [] : images.map((img) => img.public_id));
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
 
   return (
-    <div className="pt-12 pb-20 px-4 text-[#F5F5F5]">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Header Section */}
-        <Rise className="flex flex-col md:flex-row justify-between items-center mb-12 border-b border-[#6E0B12] pb-6">
-          <div className="text-left">
-            <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-tight">
-              {season} Season
-            </h1>
-            <p className="text-[#BFC3C7] mt-2 font-medium">Select images to save them to your device</p>
-          </div>
+    <dialog
+      ref={dialog}
+      aria-label={label}
+      onClose={close}
+      className="m-auto w-screen h-dvh max-w-none max-h-none bg-black/95 text-white"
+    >
+      <div className="relative grid place-items-center w-full h-full">
+        <GalleryImage photo={photo} label={label} preview />
+        <button
+          className="absolute right-4 top-4 site-btn site-btn--line bg-black/80"
+          onClick={() => dialog.current.close()}
+        >
+          Close
+        </button>
+      </div>
+    </dialog>
+  );
+}
 
-          {/* Download Button - Matches NavBar Button Style */}
-          <div className="mt-6 md:mt-0 flex flex-wrap items-center justify-center gap-4">
-            <span className="text-[#BFC3C7] font-bold" aria-live="polite">
-              {selectedIds.length} Selected
-            </span>
-            {images.length > 0 && (
-              <button
-                type="button"
-                onClick={toggleAll}
-                className="px-5 py-3 rounded-full font-bold border-2 border-[#BFC3C7] hover:border-white transition"
-              >
-                {allSelected ? "Clear" : "Select all"}
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={handleDownload}
-              disabled={selectedIds.length === 0}
-              className={`px-6 py-3 rounded-full font-bold transition ${
-                selectedIds.length > 0 
-                ? "bg-[#B5121B] text-white hover:bg-[#6E0B12] cursor-pointer" 
-                : "bg-[#1c1c1c] text-[#6b6b6b] border border-[#2a2a2a] cursor-not-allowed"
-              }`}
-            >
-              Download Selected
-            </button>
-          </div>
-        </Rise>
+// Fetch each original in turn. One archive avoids multiple browser download prompts.
+async function savePhotos(photos, season, signal, onProgress) {
+  async function original(photo, index) {
+    const input = await fetch(photoUrl(photo), { signal });
+    if (!input.ok) throw new Error("Photo unavailable");
+    const name = `${season}-${index + 1}-${photo.public_id.split("/").pop()}.${photo.format}`;
+    return { name, input };
+  }
 
-        {loading ? (
-          <div
-            role="status"
-            aria-label={`Loading ${season} gallery`}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
-          >
-            {Array.from({ length: 8 }, (_, i) => (
-              <Skeleton key={i} className="h-72 border-2 border-[#2a2a2a]" />
-            ))}
-          </div>
-        ) : error ? (
-          <Rise className="text-center py-20 bg-[#141414] rounded-xl border border-dashed border-[#6E0B12]">
-            <p className="text-[#BFC3C7] font-semibold text-lg">{error}</p>
-          </Rise>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {images.map((img) => {
-              const isSelected = selectedIds.includes(img.public_id);
-              return (
+  async function* files() {
+    for (const [i, photo] of photos.entries()) {
+      yield await original(photo, i);
+      onProgress(i + 1);
+    }
+  }
+
+  const file =
+    photos.length === 1
+      ? await original(photos[0], 0)
+      : { name: `Resonance-${season}.zip`, input: downloadZip(files()) };
+  const blob = await file.input.blob();
+  if (signal.aborted) return;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
+export default function SeasonImages({ season }) {
+  const [images, setImages] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [selected, setSelected] = useState(new Set());
+  const [preview, setPreview] = useState(null);
+  const [progress, setProgress] = useState(null);
+  const [downloadError, setDownloadError] = useState(false);
+  const download = useRef(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      setStatus("loading");
+      try {
+        const response = await fetch(`${BASE}/list/${season}.json`, { signal });
+        if (!response.ok) throw new Error("Gallery unavailable");
+        const { resources } = await response.json();
+        if (!Array.isArray(resources)) throw new Error("Invalid gallery");
+        if (signal.aborted) return;
+        setImages(resources);
+        setStatus(resources.length ? "ready" : "empty");
+      } catch {
+        if (!signal.aborted) setStatus("error");
+      }
+    }
+    load();
+    return () => {
+      controller.abort();
+      download.current?.abort();
+    };
+  }, [season, attempt]);
+
+  const busy = progress !== null;
+  const allSelected = images.length === selected.size;
+  function select(next) {
+    setDownloadError(false);
+    setSelected(next);
+  }
+
+  function toggle(id) {
+    const next = new Set(selected);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    select(next);
+  }
+
+  async function handleDownload() {
+    const controller = new AbortController();
+    download.current = controller;
+    setProgress(0);
+    setDownloadError(false);
+    try {
+      const photos = images.filter((img) => selected.has(img.public_id));
+      await savePhotos(photos, season, controller.signal, setProgress);
+    } catch {
+      if (!controller.signal.aborted) setDownloadError(true);
+    } finally {
+      setProgress(null);
+    }
+  }
+
+  return (
+    <section className="max-w-7xl mx-auto pt-10 pb-16 px-4">
+      <Rise>
+        <h1 className="page-title">{season} Season</h1>
+        <p className="text-[#BFC3C7] mt-2 mb-4">Select images to save them to your device</p>
+      </Rise>
+
+      {status === "loading" && (
+        <div role="status" aria-label={`Loading ${season} gallery`} className={GRID}>
+          {Array.from({ length: 8 }, (_, i) => (
+            <Skeleton key={i} className="h-72" />
+          ))}
+        </div>
+      )}
+      {(status === "error" || status === "empty") && (
+        <div className="text-center py-16 rounded-xl bg-[#141414]">
+          <p role="status">{status === "empty" ? "No photos yet." : "Unable to load photos."}</p>
+          <button onClick={() => setAttempt(attempt + 1)} className="site-btn site-btn--line mt-4">
+            Retry
+          </button>
+        </div>
+      )}
+      {status === "ready" && (
+        <>
+          <div className="sticky top-[var(--header-h)] z-20 bg-[#080808] py-3 mb-5 border-b border-[#6E0B12]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-bold sm:mr-auto" role="status">
+                {busy ? `Downloading ${progress} / ${selected.size}` : `${selected.size} Selected`}
+              </span>
+              {busy ? (
                 <button
-                  type="button"
-                  key={img.public_id}
-                  onClick={() => toggleSelect(img.public_id)}
-                  aria-pressed={isSelected}
-                  className={`group relative block w-full p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white bg-[#141414] rounded-xl overflow-hidden shadow-lg border-2 transition-all duration-300 cursor-pointer ${
-                    isSelected ? "border-[#B5121B]" : "border-[#2a2a2a]"
-                  }`}
+                  className="site-btn site-btn--line"
+                  onClick={() => download.current.abort()}
                 >
-                  <GalleryImage
-                    src={`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/c_fill,w_600,h_600,g_auto,f_auto,q_auto/v${img.version}/${img.public_id}.${img.format}`}
-                    alt={`${season} season photo`}
-                    loading="lazy"
-                    className={`w-full h-72 object-cover transition-opacity duration-300 ${
-                      isSelected ? "opacity-100" : "opacity-80 group-hover:opacity-100"
-                    }`}
-                  />
-                  
-                  {/* Selection Overlay */}
-                  <div className={`absolute top-3 right-3 h-6 w-6 rounded-full border-2 border-white flex items-center justify-center transition-colors ${
-                    isSelected ? "bg-[#B5121B]" : "bg-black/40"
-                  }`}>
-                    {isSelected && (
-                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    )}
-                  </div>
-
-                  <div className="absolute bottom-0 left-0 w-full h-1.5 bg-[#B5121B] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                  Cancel
                 </button>
+              ) : (
+                <>
+                  <button
+                    className="site-btn site-btn--line"
+                    onClick={() =>
+                      select(new Set(allSelected ? [] : images.map((img) => img.public_id)))
+                    }
+                  >
+                    {allSelected ? "Clear" : "Select all"}
+                  </button>
+                  <button
+                    disabled={!selected.size}
+                    onClick={handleDownload}
+                    className="site-btn site-btn--solid w-full sm:w-auto disabled:opacity-60"
+                  >
+                    {downloadError ? "Retry download" : "Download Selected"}
+                    {selected.size > 1 && " (ZIP)"}
+                  </button>
+                </>
+              )}
+            </div>
+            {downloadError && (
+              <p role="alert" className="mt-2 text-[#ff5964]">
+                Download failed.
+              </p>
+            )}
+          </div>
+          <div className={GRID}>
+            {images.map((photo, i) => {
+              const id = photo.public_id;
+              const label = `${season} season photo ${i + 1}`;
+              const checked = selected.has(id);
+              return (
+                <div
+                  key={id}
+                  className="relative grid place-items-center h-72 rounded-xl bg-[#141414] overflow-hidden"
+                >
+                  <GalleryImage photo={photo} label={label} />
+                  <button
+                    disabled={busy}
+                    aria-label={`Select ${label}`}
+                    aria-pressed={checked}
+                    onClick={() => toggle(id)}
+                    className={`absolute inset-0 scroll-mt-40 rounded-xl border-[3px] focus-visible:outline-offset-[-6px] ${checked ? "border-[#ff5964]" : "border-transparent hover:border-white/60"}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-3 right-3 h-7 w-7 rounded-full border-2 border-white grid place-items-center font-bold ${checked ? "bg-[#B5121B]" : "bg-black/50"}`}
+                    >
+                      {checked && "✓"}
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => setPreview({ photo, label })}
+                    aria-label={`Preview ${label}`}
+                    className="absolute bottom-3 right-3 scroll-mt-40 bg-black/80 hover:bg-black rounded-lg px-4 min-h-11 font-semibold"
+                  >
+                    Preview
+                  </button>
+                </div>
               );
             })}
           </div>
-        )}
-      </div>
-    </div>
+        </>
+      )}
+      {preview && <PhotoPreview {...preview} close={() => setPreview(null)} />}
+    </section>
   );
 }

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import "../Main.css";
 import { Rise } from "../components/motion";
 
 export default function NotFound() {

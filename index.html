@@ -12,13 +12,19 @@
     <meta property="og:image" content="https://chatfieldrobotics.org/images/backgrounds/field.webp" />
     <meta property="og:url" content="https://chatfieldrobotics.org/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
-    <link rel="preload" as="image" href="/images/backgrounds/hero-9068.webp" media="(min-width: 821px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/images/backgrounds/hero-9068-sm.webp" media="(max-width: 820px)" fetchpriority="high" />
-    <link rel="icon" href="/logo.svg" type="image/svg+xml">   
+    <script>
+      if (location.pathname === "/") {
+        const hero = document.createElement("link");
+        hero.rel = "preload";
+        hero.as = "image";
+        hero.fetchPriority = "high";
+        hero.href = matchMedia("(max-width: 820px)").matches
+          ? "/images/backgrounds/hero-9068-sm.webp"
+          : "/images/backgrounds/hero-9068.webp";
+        document.head.append(hero);
+      }
+    </script>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
   </head>
   <body>
     <div id="root"></div>

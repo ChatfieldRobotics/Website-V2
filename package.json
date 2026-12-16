@@ -12,18 +12,13 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@cloudinary/react": "^1.14.3",
-    "@cloudinary/url-gen": "^1.22.0",
-    "@splidejs/react-splide": "^0.7.12",
-    "@splidejs/splide": "^4.1.4",
-    "@splidejs/splide-extension-auto-scroll": "^0.5.3",
-    "crypto-js": "^4.2.0",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/rajdhani": "^5.3.1",
+    "client-zip": "^2.6.0",
     "framer-motion": "^12.23.22",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-markdown": "^10.1.0",
-    "react-router-dom": "^7.9.3",
-    "swiper": "^12.0.3"
+    "react-router-dom": "^7.9.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",

@@ -1,6 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import "../Main.css";
+import { EMAIL_LINK } from "../data/links";
 
 function Footer() {
   return (
@@ -44,7 +43,7 @@ function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:chatfieldrobotics@gmail.com"
+                    href={EMAIL_LINK}
                     className="footer-link"
                   >
                     Email us

@@ -21,24 +21,6 @@ export function Rise({ delay = 0, className, children, as = "div", ...rest }) {
   );
 }
 
-// Same motion, but waits until scrolled into view (cards further down a page).
-export function Reveal({ delay = 0, className, children, as = "div", ...rest }) {
-  const reduceMotion = useReducedMotion();
-  const Tag = motion[as];
-  return (
-    <Tag
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ delay, duration: 0.7, ease: EASE }}
-      {...rest}
-    >
-      {children}
-    </Tag>
-  );
-}
-
 // Grey pulsing placeholder block for loading states.
 export function Skeleton({ className = "" }) {
   return (
@@ -56,7 +38,7 @@ export function PageSkeleton() {
     <div
       role="status"
       aria-label="Loading"
-      className="max-w-5xl mx-auto px-6 py-16 opacity-0 animate-[skeleton-in_0.2s_ease-out_0.15s_forwards]"
+      className="max-w-5xl mx-auto px-6 py-16 opacity-0 motion-reduce:opacity-100 motion-reduce:animate-none animate-[skeleton-in_0.2s_ease-out_0.15s_forwards]"
     >
       <Skeleton className="h-12 w-2/3 max-w-md" />
       <div className="w-28 h-1.5 bg-[#6E0B12] rounded my-6" />

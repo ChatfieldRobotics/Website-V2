@@ -4,20 +4,20 @@ import { Rise } from "../components/motion";
 
 export default function Sponsors() {
   return (
-    <section className="max-w-5xl mx-auto px-6 py-16 text-[#F5F5F5]">
-      <Rise as="h1" className="text-5xl font-extrabold uppercase">
+    <section className="max-w-5xl mx-auto px-5 py-10 sm:px-6 sm:py-16 text-[#F5F5F5]">
+      <Rise as="h1" className="page-title">
         Current Sponsors
       </Rise>
       <Rise delay={0.1} className="w-28 h-1.5 bg-[#B5121B] rounded my-6" />
       <Rise as="p" delay={0.2} className="text-lg leading-relaxed text-[#BFC3C7]">
-        Team 9068 wouldn&apos;t be on the field without the businesses and
-        organizations that support us. Thank you!
+        Team 9068 wouldn&apos;t be on the field without the businesses and organizations that
+        support us. Thank you!
       </Rise>
 
-      <div className="grid gap-6 mt-10 grid-cols-2 md:grid-cols-3">
+      <div className="grid gap-3 sm:gap-6 mt-8 grid-cols-2 md:grid-cols-3">
         {sponsors.map((s, i) => {
           const tile = (
-            <div className="h-44 flex items-center justify-center p-8 rounded-xl bg-[#141414] border border-[#2a2a2a] transition-colors group-hover:border-[#B5121B]">
+            <div className="h-28 sm:h-44 flex items-center justify-center p-3 sm:p-6 rounded-xl bg-[#141414] border border-[#2a2a2a] transition-colors group-hover:border-[#B5121B]">
               <img
                 src={s.logo}
                 alt={s.name}
@@ -48,10 +48,7 @@ export default function Sponsors() {
       </div>
 
       <Rise delay={0.3 + sponsors.length * 0.06} className="flex flex-wrap gap-4 mt-12">
-        <Link
-          to="/sponsorUs"
-          className="px-6 py-3 rounded-full bg-[#B5121B] hover:bg-[#6E0B12] font-bold"
-        >
+        <Link to="/sponsorUs" className="site-btn site-btn--solid">
           Become a sponsor
         </Link>
       </Rise>

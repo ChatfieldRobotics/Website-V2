@@ -1,0 +1,99 @@
+.ss-container {
+  max-width: 80rem;
+  margin: auto;
+}
+
+.ss-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+.ss-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 6rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid #2a2a2a;
+  border-radius: 0.75rem;
+}
+
+.ss-tile:hover {
+  border-color: var(--red);
+}
+
+.ss-tile img {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+.ss-toggle {
+  display: grid;
+  place-items: center;
+  margin: 0.75rem auto 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--silver);
+}
+
+.ss-toggle:hover {
+  background: var(--red-dark);
+}
+
+@media (max-width: 600px) {
+  .ss-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .ss-tile {
+    padding: 0.75rem;
+    height: 5rem;
+  }
+}
+
+/* The second group only fills the seam. Show every link when tabbing. */
+.ss-group[aria-hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-moving:not(:has(:focus-visible)) {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, #000 7% 93%, transparent);
+  }
+
+  .ss-moving:not(:has(:focus-visible)) .ss-track {
+    display: flex;
+    width: max-content;
+    animation: ss-scroll 27s linear infinite;
+  }
+
+  .ss-moving:not(:has(:focus-visible)) .ss-group {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .ss-moving .ss-track:hover,
+  .ss-moving .ss-track[data-offscreen] {
+    animation-play-state: paused;
+  }
+  .ss-moving:not(:has(:focus-visible)) .ss-tile {
+    flex: none;
+    width: clamp(10rem, 20vw, 13rem);
+  }
+}
+
+@keyframes ss-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

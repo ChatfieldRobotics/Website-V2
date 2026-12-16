@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import NavBar from "/src/components/NavBar";
 import Footer from "/src/components/Footer";
 import PasswordGate from "./components/PasswordGate";
@@ -24,35 +24,46 @@ const TITLES = {
   "/season2026": "2026 Season Photos",
 };
 
+// Mount inside Suspense so a direct link can find its target on a lazy page.
+function PagePosition() {
+  const { hash, key } = useLocation();
+
+  useLayoutEffect(() => {
+    const target = document.getElementById(hash.slice(1));
+    const main = document.getElementById("main");
+    if (target) {
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    } else {
+      window.scrollTo(0, 0);
+      if (key !== "default" && !main.contains(document.activeElement))
+        main.focus({ preventScroll: true });
+    }
+  }, [hash, key]);
+
+  return null;
+}
+
 export default function App() {
   const location = useLocation();
-
-  // Start each new page at the top (hash links handle their own scrolling)
-  useEffect(() => {
-    if (!location.hash) window.scrollTo(0, 0);
-  }, [location.pathname, location.hash]);
 
   // Name each page in the browser tab / history / bookmarks
   useEffect(() => {
     const t = TITLES[location.pathname];
-    document.title =
-      t === SITE ? SITE : `${t ?? "Page Not Found"} | Team Resonance 9068`;
+    document.title = t === SITE ? SITE : `${t ?? "Page Not Found"} | Team Resonance 9068`;
   }, [location.pathname]);
 
   return (
-    <div className="min-h-[100svh] flex flex-col">
-      <NavBar />
-      <main className="site-main flex-grow">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-          >
-            <Suspense fallback={<PageSkeleton />}>
-            <Routes location={location} key={location.pathname}>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-[100svh] flex flex-col">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <NavBar />
+        <main id="main" tabIndex={-1} className="site-main flex-grow">
+          <Suspense key={location.pathname} fallback={<PageSkeleton />}>
+            <PagePosition />
+            <Routes>
               <Route
                 path="/season2025"
                 element={
@@ -72,19 +83,15 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/programs" element={<Programs />} />
               <Route path="/donate" element={<Donate />} />
-              <Route
-                path="/summerCamp"
-                element={<Navigate to="/programs" replace />}
-              />
+              <Route path="/summerCamp" element={<Navigate to="/programs" replace />} />
               <Route path="/sponsors" element={<Sponsors />} />
               <Route path="/sponsorUs" element={<SponsorUs />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-            </Suspense>
-          </motion.div>
-        </AnimatePresence>
-      </main>
-      <Footer />
-    </div>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

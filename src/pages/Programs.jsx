@@ -1,24 +1,25 @@
+import { CAMP_URL, SCOUT_URL } from "../data/links";
 import { Rise } from "../components/motion";
 
 const PROGRAMS = [
   {
     title: "Summer Camp",
     text: "Hands-on STEM summer camps for middle school students, run by our team members.",
-    href: "https://book.stripe.com/4gM3cvg1yf2B1PZ9nJ3cc01",
+    href: CAMP_URL,
     cta: "Register",
   },
   {
     title: "Scouting",
     text: "Our scouting app for collecting and analyzing match data at competitions.",
-    href: "https://scout.bergsmaservers.win",
+    href: SCOUT_URL,
     cta: "Open scouting",
   },
 ];
 
 export default function Programs() {
   return (
-    <section className="max-w-5xl mx-auto px-6 py-16 text-[#F5F5F5]">
-      <Rise as="h1" className="text-5xl font-extrabold uppercase">
+    <section className="max-w-5xl mx-auto px-5 py-10 sm:px-6 sm:py-16 text-[#F5F5F5]">
+      <Rise as="h1" className="page-title">
         Programs
       </Rise>
       <Rise delay={0.1} className="w-28 h-1.5 bg-[#B5121B] rounded my-6" />
@@ -36,7 +37,7 @@ export default function Programs() {
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 self-start px-5 py-2 rounded-full bg-[#B5121B] hover:bg-[#6E0B12] font-bold"
+              className="mt-6 self-start site-btn site-btn--solid"
             >
               {p.cta}
             </a>

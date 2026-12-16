@@ -67,7 +67,7 @@ export default function PasswordGate({ children }) {
           }`}
         />
         {error && (
-          <p id="photo-password-error" className="mt-2 text-sm text-[#e5484d]">
+          <p id="photo-password-error" role="alert" className="mt-2 text-sm text-[#ff5964]">
             Incorrect password.
           </p>
         )}
