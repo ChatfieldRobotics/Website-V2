@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { EMAIL_LINK } from "../data/links";
+import { CALENDAR_URL, EMAIL_LINK } from "../data/links";
 
 function Footer() {
   return (
@@ -81,6 +81,16 @@ function Footer() {
             <div className="footer-col">
               <p className="footer-heading">Team 9068</p>
               <ul className="footer-list">
+                <li>
+                  <a
+                    className="footer-link"
+                    href={CALENDAR_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Team Calendar
+                  </a>
+                </li>
                 <li>
                   <a
                     className="footer-link"
